@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UserVault | IndexedDB Users</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative glows -->
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">◈</span>
+        <span class="logo-text">User<em>Vault</em></span>
+      </div>
+      <span class="header-note">Saved in your browser with IndexedDB</span>
+    </header>
+
+    <main class="layout">
+
+      <!-- ===== Form ===== -->
+      <section class="card form-card">
+        <h2 class="card-title">New user</h2>
+        <p class="card-sub">Fill in the fields and save.</p>
+
+        <!-- JS listens to the "submit" event of this form (don't forget event.preventDefault()) -->
+        <form id="user-form" autocomplete="off">
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Amin" required>
+          </div>
+
+          <div class="field">
+            <label for="family">Family</label>
+            <input type="text" id="family" placeholder="Saeedi" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" placeholder="22" min="1" max="120" required>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="Tabriz" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add" id="add-btn">Save user</button>
+        </form>
+      </section>
+
+      <!-- ===== Users list ===== -->
+      <section class="card list-card">
+
+        <div class="list-head">
+          <h2 class="card-title">Users list</h2>
+          <div class="list-tools">
+            <span class="count"><strong id="users-count">2</strong> users</span>
+            <button type="button" class="btn-clear" id="clear-btn">Clear all</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Family</th>
+                <th>Age</th>
+                <th>City</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <!-- JS adds <tr> rows here.
+                 The 2 sample rows are only here so you can see the style; JS will replace them.
+                 Template of one row:
+
+                 <tr>
+                   <td><span class="id-badge">1</span></td>
+                   <td>Amin</td>
+                   <td>Saeedi</td>
+                   <td>22</td>
+                   <td><span class="city-badge">Tabriz</span></td>
+                   <td><button type="button" class="btn-delete" data-id="1">Delete</button></td>
+                 </tr>
+            -->
+            <tbody id="users-body">
+              <tr>
+                <td><span class="id-badge">1</span></td>
+                <td>Amin</td>
+                <td>Saeedi</td>
+                <td>22</td>
+                <td><span class="city-badge">Tabriz</span></td>
+                <td><button type="button" class="btn-delete" data-id="1">Delete</button></td>
+              </tr>
+              <tr>
+                <td><span class="id-badge">2</span></td>
+                <td>Sara</td>
+                <td>Karimi</td>
+                <td>25</td>
+                <td><span class="city-badge">Kabul</span></td>
+                <td><button type="button" class="btn-delete" data-id="2">Delete</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Shown by JS when there are no users (remove the class "hidden") -->
+        <div class="empty-state hidden" id="empty-state">
+          <span class="empty-icon">◈</span>
+          <p>No users yet.</p>
+          <small>Add the first one from the form.</small>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Short message (e.g. "User saved"); JS: add / remove the class "show" -->
+  <div class="toast" id="toast">User saved ✓</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
