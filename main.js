@@ -1,5 +1,7 @@
+let db = null
+
 window.addEventListener('load', () => {
-    let DBOpenReq = indexedDB.open('UserContainer', 3)
+    let DBOpenReq = indexedDB.open('UserContainer', 10)
 
     DBOpenReq.addEventListener('error', (err) => {
         console.warn('Error', err);
@@ -10,7 +12,18 @@ window.addEventListener('load', () => {
     })
 
     DBOpenReq.addEventListener('upgradeneeded', (event) => {
+        db = event.target.result
+
         console.log('Old V: ', event.oldVersion);
+
+        console.log('upgrade: ', db.objectStoreNames);
+        if (!db.objectStoreNames.contains('users')){
+            db.createObjectSrore('users')
+        }
+        if (db.objectStoreNames.contains('coures')){
+            db.deleteObjectStore('coures')
+        }
+
         console.log('New V: ', event.newVersion);
     })
 })
